@@ -9,9 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@chakra-ui/react": "^2.10.10",
     "@deemlol/next-icons": "^0.3.0",
     "@headlessui/react": "^2.2.10",
     "flowbite": "^5.0.0",
+    "flowbite-react": "^0.12.17",
     "next": "16.5.0",
     "prettier": "^3.10.2",
     "prettier-eslint": "^16.4.2",
