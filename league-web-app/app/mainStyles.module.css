@@ -1,0 +1,12 @@
+.kFlexContainer {
+  height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between; 
+  align-content: space-between;  
+}
+.ktop, .kbottom {
+  flex-basis: 100%;    /* to force .bottom to wrap */
+  display: flex;
+  justify-content: space-between;
+}
