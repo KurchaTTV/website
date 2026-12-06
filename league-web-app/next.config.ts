@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import withFlowbiteReact from "flowbite-react/plugin/nextjs";
+import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -17,5 +18,6 @@ const nextConfig: NextConfig = {
     },
   },
 };
+const withNextIntl = createNextIntlPlugin('./request.ts');
 
-export default withFlowbiteReact(nextConfig);
+export default withFlowbiteReact(withNextIntl(nextConfig));
