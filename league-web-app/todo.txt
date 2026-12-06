@@ -1,0 +1,2 @@
+1. Fix the locale dropdown. It should update based on the [locale param]
+2. Separate locale dropdown from main page, so it wouldn't affect the rest of the page when opened

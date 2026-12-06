@@ -1,14 +1,13 @@
 "use client";
 import myStyles from "../mainStyles.module.css";
-import { ArrowDown } from "@deemlol/next-icons";
 import Image from "next/image";
 import Link from "next/link";
 import { PT_Serif } from "next/font/google";
 import Dropdown from "@/components/kDropdown";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
-import setCookie from "@/helpers/cookieHelper";
-import { redirect } from "next/navigation";
+import { redirect, useParams } from "next/navigation";
+import { Twitch } from "@deemlol/next-icons";
 const ptSerif = PT_Serif({
   weight: ["400", "700"],
   subsets: ["latin"],
@@ -26,6 +25,8 @@ interface locale {
 }
 export default function Home() {
   const t = useTranslations("HomePage");
+  const params = useParams();
+  const locale = params.locale as string;
 
   const locales: Record<string, string> = {
     Русский: "ru",
@@ -33,7 +34,7 @@ export default function Home() {
   };
 
   const languages: string[] = ["English", "Русский"];
-  const [currentLanguage, setCurrentLanguage] = useState<string>(languages[0]);
+  const [currentLanguage, setCurrentLanguage] = useState<string>(locale);
 
   function setCurrentLanguageWrapper(language: string) {
     setCurrentLanguage(language);
@@ -48,31 +49,59 @@ export default function Home() {
   ];
 
   return (
-    <div className={myStyles.kFlexContainer}>
-      <main className={`${myStyles.kTop} ${ptSerif.className}`}>
-        <Dropdown
-          items={languages}
-          defaultValue={languages[0]}
-          onValueChange={setCurrentLanguageWrapper}
-        ></Dropdown>
-
-        {links.map((link) => {
-          return (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="flex items-center justify-center gap-2 rounded-md text-sm font-medium "
-            >
+    <div className={`${myStyles.kFlexContainer} w-full h-full`}>
+      <main className={`${myStyles.kTop} ${ptSerif.className}  w-full h-full`}>
+        <div className="shrink flex">
+          <Dropdown
+            items={languages}
+            defaultValue={languages[0]}
+            onValueChange={setCurrentLanguageWrapper}
+          ></Dropdown>
+        </div>
+        <div className="justify-center flex">
+          <div className="w-1/3 flex flex-wrap justify-center items-center ">
+            <div className="flex flex-col items-center justify-center ">
+              <div className="flex flex-row whitespace-pre">
+                <span> {t("GreetingsStart")}</span>
+                <a
+                  className="flex flex-row whitespace-pre text-purple-700"
+                  href="https://www.twitch.tv/kurcha"
+                >
+                  {t("Name")}
+                  <Twitch></Twitch>
+                </a>
+              </div>
+              <div className="text-centerx">{t("GrettingsMiddlePart")}</div>
+            </div>
+            <div className="flex items-center justify-center">
+              {" "}
               <Image
                 src="/assets/runes/perk-images/styles/RunesIcon.png"
                 width={32}
                 height={32}
                 alt={""}
               />
-              <p className="hidden md:block">{t("title")}</p>
-            </Link>
-          );
-        })}
+            </div>
+          </div>
+
+          {/* {links.map((link) => {
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className="flex items-center justify-center gap-2 rounded-md text-sm font-medium "
+              >
+                <Image
+                  src="/assets/runes/perk-images/styles/RunesIcon.png"
+                  width={32}
+                  height={32}
+                  alt={""}
+                />
+                <p className="hidden md:block">{link.name}</p>
+              </Link>
+            );
+          })} */}
+        </div>
       </main>
     </div>
   );

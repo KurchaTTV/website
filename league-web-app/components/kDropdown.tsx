@@ -1,5 +1,5 @@
 "use client";
-import { useClickOutside } from "@/CustomHoo/useClickOutside";
+import { useClickOutside } from "@/CustomHook/useClickOutside";
 import { ArrowDown } from "@deemlol/next-icons";
 import { useRef, useState } from "react";
 type HeaderProps = {
