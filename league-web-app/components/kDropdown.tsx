@@ -40,7 +40,7 @@ function Dropdown({ defaultValue, onValueChange, items }: HeaderProps) {
           type="button"
           onClick={toggleDropdown}
         >
-          {dropdownValue}
+          {defaultValue}
           <div className="self-center">
             <ArrowDown size={16}></ArrowDown>
           </div>
