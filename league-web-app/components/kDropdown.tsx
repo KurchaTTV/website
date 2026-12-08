@@ -32,8 +32,8 @@ function Dropdown({ defaultValue, onValueChange, items }: HeaderProps) {
   };
 
   return (
-    <div ref={currentRef} className="flex flex-col m-3">
-      <div className="flex flex-row border-solid border-white border rounded-xl hover:bg-sky-700 w-full h-full items-center">
+    <div ref={currentRef} className="flex flex-col m-3 relative">
+      <div className="flex flex-row border-solid border-white border rounded-xl hover:bg-sky-700 w-full h-full items-center my-2">
         {" "}
         <button
           className="p-1 flex flex-row justify-center items-center text-m w-full"
@@ -48,10 +48,10 @@ function Dropdown({ defaultValue, onValueChange, items }: HeaderProps) {
       </div>
 
       {isOpen && (
-        <div className="flex flex-col my-2  border-solid border-white border rounded-xl p-2">
+        <div className="flex flex-col absolute top-full left-0 border-solid border-white border rounded-xl p-2 z-10">
           {items.map((item, index) => (
             <button
-              className="border-solid border-white border text-center hover:bg-sky-700"
+              className="border-solid border-white border text-center hover:bg-sky-700 px-1"
               key={item + index}
               onClick={() => handleChange(item)}
             >

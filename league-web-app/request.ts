@@ -1,10 +1,10 @@
-import * as rootParams from 'next/root-params';
-import {notFound} from 'next/navigation';
-import {getRequestConfig} from 'next-intl/server';
-import {hasLocale} from 'next-intl';
-import { routing } from './src/i18n/routing';
- 
-export default getRequestConfig(async ({locale}) => {
+import * as rootParams from "next/root-params";
+import { notFound } from "next/navigation";
+import { getRequestConfig } from "next-intl/server";
+import { hasLocale } from "next-intl";
+import { routing } from "./src/i18n/routing";
+
+export default getRequestConfig(async ({ locale }) => {
   if (!locale) {
     const paramValue = await rootParams.locale();
     if (hasLocale(routing.locales, paramValue)) {
@@ -13,10 +13,9 @@ export default getRequestConfig(async ({locale}) => {
       notFound();
     }
   }
- 
- 
+
   return {
     locale,
-    messages: (await import(`./text/${locale}.json`)).default
+    messages: (await import(`./text/${locale}.json`)).default,
   };
 });

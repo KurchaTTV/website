@@ -8,6 +8,9 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { redirect, useParams } from "next/navigation";
 import { Twitch } from "@deemlol/next-icons";
+
+import setCookie from "@/helpers/setCookieHelper";
+import { usePathname, useRouter } from "@/src/i18n/navitgation";
 const ptSerif = PT_Serif({
   weight: ["400", "700"],
   subsets: ["latin"],
@@ -25,7 +28,11 @@ interface locale {
 }
 export default function Home() {
   const t = useTranslations("HomePage");
+  const uiTranslation = useTranslations("UI.HomePage");
+
   const params = useParams();
+  const router = useRouter();
+  const pathname = usePathname();
   const locale = params.locale as string;
 
   const locales: Record<string, string> = {
@@ -38,7 +45,8 @@ export default function Home() {
 
   function setCurrentLanguageWrapper(language: string) {
     setCurrentLanguage(language);
-    redirect(locales[language]);
+    const currentLocaleAsString: string | undefined = locales[language];
+    router.replace(pathname, { locale: currentLocaleAsString });
   }
 
   const links: NavigationLink[] = [
@@ -54,11 +62,15 @@ export default function Home() {
         <div className="shrink flex">
           <Dropdown
             items={languages}
-            defaultValue={languages[0]}
+            defaultValue={uiTranslation("ChangeLanguageButton")}
             onValueChange={setCurrentLanguageWrapper}
           ></Dropdown>
         </div>
-        <div className="justify-center flex">
+
+        <div
+          className="justify-center 
+        flex"
+        >
           <div className="w-1/3 flex flex-wrap justify-center items-center ">
             <div className="flex flex-col items-center justify-center ">
               <div className="flex flex-row whitespace-pre">

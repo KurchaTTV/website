@@ -1,4 +1,9 @@
 {
+  "UI": {
+    "HomePage": {
+      "ChangeLanguageButton": "English"
+    }
+  },
   "HomePage": {
     "GreetingsStart": "Hello! My name is",
     "Name": " Kurcha!",
