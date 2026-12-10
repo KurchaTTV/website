@@ -11,6 +11,7 @@ import { Twitch } from "@deemlol/next-icons";
 
 import setCookie from "@/helpers/setCookieHelper";
 import { usePathname, useRouter } from "@/src/i18n/navitgation";
+import TabContainer, { KTab } from "@/components/kTab";
 const ptSerif = PT_Serif({
   weight: ["400", "700"],
   subsets: ["latin"],
@@ -23,34 +24,58 @@ interface NavigationLink {
   href: string;
 }
 export default function Home() {
+  //Localization variables
   const t = useTranslations("HomePage");
   const uiTranslation = useTranslations("UI.HomePage");
+  const runeText = useTranslations("HomePage.Runes");
 
   const params = useParams();
   const router = useRouter();
   const pathname = usePathname();
   const locale = params.locale as string;
-
   const locales: Record<string, string> = {
     Русский: "ru",
     English: "en",
   };
-
   const languages: string[] = ["English", "Русский"];
-  const [currentLanguage, setCurrentLanguage] = useState<string>(locale);
+  const runePageStylings =
+    "me-2 hover:bg-sky-900 hover:grayscale-0 grayscale-60";
+  const RunePages: KTab[] = [
+    {
+      title: runeText("Precision"),
+      iconPath: "/assets/runes/perk-images/Styles/7200_Domination.png",
+      tabClassName: runePageStylings,
+    },
+    {
+      title: runeText("Domination"),
+      iconPath: "/assets/runes/perk-images/Styles/7201_Precision.png",
+      tabClassName: runePageStylings,
+    },
+    {
+      title: runeText("Sorcery"),
+      iconPath: "/assets/runes/perk-images/Styles/7202_Sorcery.png",
+      tabClassName: runePageStylings,
+    },
+    {
+      title: runeText("Resolve"),
+      iconPath: "/assets/runes/perk-images/Styles/7203_Whimsy.png",
+      tabClassName: runePageStylings,
+    },
+    {
+      title: runeText("Inspiration"),
+      iconPath: "/assets/runes/perk-images/Styles/7204_Resolve.png",
+      tabClassName: runePageStylings,
+    },
+  ];
+
+  // const buildPages: Dictionary<KTab> ={
+  //   "Neeko":
+  // }
 
   function setCurrentLanguageWrapper(language: string) {
-    setCurrentLanguage(language);
     const currentLocaleAsString: string | undefined = locales[language];
     router.replace(pathname, { locale: currentLocaleAsString });
   }
-
-  const links: NavigationLink[] = [
-    {
-      name: "Страница рун",
-      href: "runePage",
-    },
-  ];
 
   return (
     <div className={`${myStyles.kFlexContainer} w-full h-full`}>
@@ -114,7 +139,7 @@ export default function Home() {
           <div>{t("CharacterThatIPlay")}</div>
         </div>
         <div
-          className={`shrink flex flex-col w-full h-full content-center flex-wrap py-2`}
+          className={`shrink flex flex-col w-full content-center flex-wrap py-2`}
         >
           <hr className="bg-sky-50 w-75%" />
           <div className="flex py-2 ">
@@ -155,6 +180,12 @@ export default function Home() {
             ></Image>
           </div>
         </div>
+
+        {/* Rune Tabs */}
+        <TabContainer
+          tabs={RunePages}
+          customClassName="mx-64 justify-center"
+        ></TabContainer>
       </main>
     </div>
   );

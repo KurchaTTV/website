@@ -5,6 +5,13 @@
     }
   },
   "HomePage": {
+    "Runes": {
+      "Precision":"Precision",
+      "Domination": "Domination",
+      "Sorcery": "Sorcery",
+      "Resolve": "Resolve",
+      "Inspiration": "Inspiration"
+    },
     "GreetingsStart": "Hello! My name is",
     "Name": " Kurcha!",
     "GrettingsMiddlePart": "I'm streaming League Of Legends on Twitch, and i've created this website to share what i play, my builds and items.",
