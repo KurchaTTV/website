@@ -1,0 +1,2 @@
+Next task: 
+Make tabs responsive, something should be happening on click
